@@ -1,0 +1,99 @@
+# Course sync (the Institute's course repo plan, R3): every pull request and every push to main is checked; a push to
+# main is then sent to the Institute, which imports the changed courses itself.
+#
+# - check: `node tools/check.mjs` on the courses this change touches (all of them when the checker or the format
+#   changed). Problems fail the check; warnings only print. Required on main.
+# - sync (main only): asks GitHub for an OIDC token (audience = the Institute; no stored secret) and calls
+#   POST /api/service/course-sync with the commit id. The Institute reads main's files itself through its GitHub App,
+#   then prints one line per course: imported / created / skipped / conflict / held / refused, and why. It runs even
+#   when check fails, so one broken course never holds up the others (the Institute refuses that one alone).
+#   The Institute's own commits (ids written back) come through here too and are skipped as its own.
+name: course-sync
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: course-sync-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the changed courses
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "pull_request" ]; then
+            changed=$(git diff --name-only "origin/$BASE_REF...HEAD")
+          elif [ -n "${BEFORE:-}" ] && ! [[ "$BEFORE" =~ ^0+$ ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            changed=$(git diff --name-only "$BEFORE" "$SHA")
+          else
+            changed="tools/check.mjs"
+          fi
+          if printf '%s\n' "$changed" | grep -qE '^(tools/check\.mjs|course-format\.json)$'; then
+            echo "The checker or the format changed: checking every course."
+            node tools/check.mjs courses
+            exit 0
+          fi
+          files=()
+          while IFS= read -r f; do
+            case "$f" in
+              courses/_archived/*) ;;
+              courses/*.md) [ -f "$f" ] && files+=("$f") ;;
+            esac
+          done <<< "$changed"
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No course files changed."
+            exit 0
+          fi
+          node tools/check.mjs "${files[@]}"
+
+  sync:
+    name: sync
+    needs: check
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Send this push to the Institute
+        env:
+          INSTITUTE: https://institute.noblecollective.org
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          token=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$INSTITUTE" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>process.stdout.write(JSON.parse(s).value))')
+          code=$(curl -sS -o answer.json -w '%{http_code}' --max-time 330 -X POST "$INSTITUTE/api/service/course-sync" \
+            -H "Authorization: Bearer $token" -H "Content-Type: application/json" -d "{\"sha\":\"$SHA\"}")
+          echo "The Institute answered $code."
+          node -e '
+            const a = JSON.parse(require("fs").readFileSync("answer.json", "utf8"));
+            for (const l of a.lines ?? [JSON.stringify(a)]) console.log(l);
+            const bad = (a.outcomes ?? []).filter((o) => o.status === "refused" || o.status === "error");
+            for (const o of (a.outcomes ?? []).filter((o) => o.status === "conflict" || o.status === "held"))
+              console.log(`::warning title=${o.status}::${o.path}: a person picks in the Institute's course builder`);
+            for (const o of bad) console.log(`::error title=${o.status}::${o.path}: ${(o.reasons ?? [o.reason]).join("; ")}`);
+            if (bad.length) process.exit(1);
+          '
+          [ "$code" = "200" ]
