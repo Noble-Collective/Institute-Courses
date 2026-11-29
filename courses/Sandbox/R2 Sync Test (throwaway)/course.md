@@ -26,7 +26,7 @@ Ids:        sync adds a hidden code to the end of each heading; you never type o
 -->
 
 # R2 Sync Test (throwaway) <!-- 2UPn5MzRLsgD -->
-*status: draft · visible to: all*
+*status: archived · visible to: all*
 <!-- unit: tTRl4DZX9lG7 -->
 
 ## Course objectives
