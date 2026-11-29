@@ -30,7 +30,7 @@ Ids:    sync adds a hidden code to the end of each heading; you never type one
 
 ## Text: First test item <!-- ZHSJpggIS9lv -->
 
-Conflict test: the GitHub version.
+Conflict test: the web version.
 
 ## Question: A test question <!-- GrkNzDeE9wlp -->
 
