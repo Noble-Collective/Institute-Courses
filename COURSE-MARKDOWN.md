@@ -41,7 +41,8 @@ courses/
   never type one. Keep it when you edit or move an item: it's what ties the item to its place in the Institute (and to
   learners' answers). A heading with no id is a new item. Rename and move files and folders freely: the ids count, not
   the names.
-- Files in `assets/` are files a File item hands out.
+- **`assets/`** (beside `course.md`) holds the files File items hand out: PDFs, documents, slides, images, audio and
+  video. See §4a.
 
 ## 2. course.md
 
@@ -150,6 +151,29 @@ Acts 20:17–38
 - If an item's text itself holds a heading line or a line that reads like a label, the Institute writes it inside a
   `~~~~markdown` fence so it stays the item's text. Leave that fence as it is.
 
+## 4a. Files (assets)
+
+A File item hands out files. The files sit in the course's `assets/` folder, and the item lists them under
+`**Files**`, one link each. The link text is the file's name as people see it:
+
+```markdown
+## File: Handout
+
+**Files**
+- [Elder handbook.pdf](assets/Elder%20handbook.pdf)
+- [Week 1 slides.pptx](../assets/Week%201%20slides.pptx)
+```
+
+- **Links are relative to the module file**, as GitHub reads them: `assets/…` beside `course.md`, `../assets/…` from
+  a unit folder. Write a space as `%20` (or put the link in `<…>`). The Institute writes them this way.
+- **Kinds of file:** pdf, doc, docx, ppt, pptx, txt, md, png, jpg, gif, webp, heic, mp3, m4a, aac, wav, weba, ogg,
+  mp4, mov, webm. **Size:** 50 MB at most per file (larger files stay in the Institute; upload them there).
+- **Adding or replacing a file** on GitHub: put it in `assets/` and link to it. The Institute stores the new bytes
+  when the push syncs. A file uploaded in the builder appears in `assets/` with its link a few minutes later.
+- **Removing a file:** take its line out of `**Files**`. A file in `assets/` that no File item links to is a
+  warning, and the next sync from the Institute deletes it: the Institute owns `assets/`.
+- Subfolders are fine (`assets/week 1/notes.pdf`). Two items can link to the same file.
+
 ## 5. Item types
 
 <!-- gen:types -->
@@ -161,7 +185,7 @@ Acts 20:17–38
 | `Reflection` |  | A longer written reflection, submitted for review | the question / prompt |
 | `Quote` |  | A quote to reflect on | the quote |
 | `Link` | `Video`, `Link or video` | A web link or a YouTube/Vimeo video | the web address |
-| `File` | `File to read` | Files to read (uploaded in the builder) | none |
+| `File` | `File to read` | Files to read or download (kept in the course's assets/ folder) | none |
 | `Coram Deo` | `Catena` | A Coram Deo (Catena) piece | the Coram Deo slug |
 | `Reading plan` |  | A Bible reading plan | none |
 | `Self-check` | `Rubric`, `Rubric check` | Learners rate themselves on a rubric | the question / prompt |
@@ -258,7 +282,7 @@ something other than its default. A value that holds ` · ` is written in double
 |---|---|---|
 | `**Objectives**` | a module | the module's objectives: - **1.1a** What learners will do (supports 1) |
 | `**From the book (read-only)**` | Text, Question, Discipline | the book's own words (a discipline's: its description and exercise), shown for reading; edits here are ignored |
-| `**Files (read-only)**` | File | the files people download (uploaded in the builder) |
+| `**Files**` | File | the files people download: one link each to a file in the course's assets/ folder |
 | `**Scenario:**` | Activity, Custom activity | the scenario an activity sets up |
 | `**Roles**` | Activity, Custom activity | - Name (optional): their goal |
 | `**Steps**` | Activity, Custom activity | - Label (10 min): what happens |
@@ -333,6 +357,9 @@ https://www.youtube.com/watch?v=example
 
 ````markdown
 ## File: Handout
+
+**Files**
+- [Elder handbook.pdf](assets/Elder%20handbook.pdf)
 ````
 
 ### Coram Deo

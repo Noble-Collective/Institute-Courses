@@ -65,7 +65,7 @@
     "body": [
       "## File: ${1:Title}"
     ],
-    "description": "Files to read (uploaded in the builder)"
+    "description": "Files to read or download (kept in the course's assets/ folder)"
   },
   "Course: Coram Deo": {
     "scope": "markdown",
