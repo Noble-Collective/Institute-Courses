@@ -173,6 +173,10 @@ A File item hands out files. The files sit in the course's `assets/` folder, and
 - **Removing a file:** take its line out of `**Files**`. A file in `assets/` that no File item links to is a
   warning, and the next sync from the Institute deletes it: the Institute owns `assets/`.
 - Subfolders are fine (`assets/week 1/notes.pdf`). Two items can link to the same file.
+- **Images in a Text item:** a Markdown image in a Text item's words can show a picture from `assets/` too:
+  `![A map of the region](assets/map.png)` (png, jpg, gif or webp; relative to the module file, like the links above).
+  The Institute stores it with the item and shows it to learners. Take the image line out and the file goes with the
+  next sync. An image from the web (`https://…`) stays a web link.
 
 ## 5. Item types
 
