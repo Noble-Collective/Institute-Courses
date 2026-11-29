@@ -92,7 +92,7 @@ jobs:
             for (const l of a.lines ?? [JSON.stringify(a)]) console.log(l);
             const bad = (a.outcomes ?? []).filter((o) => o.status === "refused" || o.status === "error");
             for (const o of (a.outcomes ?? []).filter((o) => o.status === "conflict" || o.status === "held"))
-              console.log(`::warning title=${o.status}::${o.path}: a person picks in the Institute's course builder`);
+              console.log(`::warning title=${o.status}::${o.path}: a person picks in the Institute course builder`);
             for (const o of bad) console.log(`::error title=${o.status}::${o.path}: ${(o.reasons ?? [o.reason]).join("; ")}`);
             if (bad.length) process.exit(1);
           '
