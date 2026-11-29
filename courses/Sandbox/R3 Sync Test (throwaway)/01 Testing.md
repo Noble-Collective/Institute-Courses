@@ -34,6 +34,6 @@ Sync test words, version two.
 
 ## Question: A test question <!-- GrkNzDeE9wlp -->
 
-## Text: Added on GitHub
+## Text: Added on GitHub <!-- AczkbmS13jG6 -->
 
 A second test item.
