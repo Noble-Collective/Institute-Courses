@@ -31,4 +31,4 @@ Ids:    sync adds a hidden code to the end of each heading; you never type one
 ## Text: A test page <!-- r2t7z5s56gwg -->
 *completion: attest*
 
-First words.
+First words. Then a second sentence, edited on the web.
