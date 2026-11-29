@@ -30,6 +30,10 @@ Ids:    sync adds a hidden code to the end of each heading; you never type one
 
 ## Text: First test item <!-- ZHSJpggIS9lv -->
 
-Sync test words, version one.
+Sync test words, version two.
 
 ## Question: A test question <!-- GrkNzDeE9wlp -->
+
+## Text: Added on GitHub
+
+A second test item.
