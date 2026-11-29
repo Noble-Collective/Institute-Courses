@@ -1,0 +1,177 @@
+{
+  "Course: Text": {
+    "scope": "markdown",
+    "prefix": "nc-text",
+    "body": [
+      "## Text: ${1:Title}",
+      "",
+      "$0"
+    ],
+    "description": "Words to read (Markdown)"
+  },
+  "Course: Bible": {
+    "scope": "markdown",
+    "prefix": "nc-bible",
+    "body": [
+      "## Bible: ${1:Title}",
+      "",
+      "$0"
+    ],
+    "description": "A Bible passage (BSB)"
+  },
+  "Course: Question": {
+    "scope": "markdown",
+    "prefix": "nc-question",
+    "body": [
+      "## Question: ${1:Title}",
+      "",
+      "$0"
+    ],
+    "description": "A question learners answer"
+  },
+  "Course: Reflection": {
+    "scope": "markdown",
+    "prefix": "nc-reflection",
+    "body": [
+      "## Reflection: ${1:Title}",
+      "",
+      "$0"
+    ],
+    "description": "A longer written reflection, submitted for review"
+  },
+  "Course: Quote": {
+    "scope": "markdown",
+    "prefix": "nc-quote",
+    "body": [
+      "## Quote: ${1:Title}",
+      "",
+      "$0"
+    ],
+    "description": "A quote to reflect on"
+  },
+  "Course: Link": {
+    "scope": "markdown",
+    "prefix": "nc-link",
+    "body": [
+      "## Link: ${1:Title}",
+      "",
+      "$0"
+    ],
+    "description": "A web link or a YouTube/Vimeo video"
+  },
+  "Course: File": {
+    "scope": "markdown",
+    "prefix": "nc-file",
+    "body": [
+      "## File: ${1:Title}"
+    ],
+    "description": "Files to read (uploaded in the builder)"
+  },
+  "Course: Coram Deo": {
+    "scope": "markdown",
+    "prefix": "nc-coram-deo",
+    "body": [
+      "## Coram Deo: ${1:Title}",
+      "",
+      "$0"
+    ],
+    "description": "A Coram Deo (Catena) piece"
+  },
+  "Course: Reading plan": {
+    "scope": "markdown",
+    "prefix": "nc-reading-plan",
+    "body": [
+      "## Reading plan: ${1:Title}"
+    ],
+    "description": "A Bible reading plan"
+  },
+  "Course: Self-check": {
+    "scope": "markdown",
+    "prefix": "nc-self-check",
+    "body": [
+      "## Self-check: ${1:Title}",
+      "",
+      "$0"
+    ],
+    "description": "Learners rate themselves on a rubric"
+  },
+  "Course: Activity": {
+    "scope": "markdown",
+    "prefix": "nc-activity",
+    "body": [
+      "## Activity: ${1:Title}",
+      "",
+      "$0"
+    ],
+    "description": "A learning activity from the library"
+  },
+  "Course: Discipline": {
+    "scope": "markdown",
+    "prefix": "nc-discipline",
+    "body": [
+      "## Discipline: ${1:Title}",
+      "",
+      "$0"
+    ],
+    "description": "A spiritual discipline from the library"
+  },
+  "Course: Custom activity": {
+    "scope": "markdown",
+    "prefix": "nc-custom-activity",
+    "body": [
+      "## Custom activity: ${1:Title}",
+      "",
+      "$0"
+    ],
+    "description": "An activity you write yourself"
+  },
+  "Course: Upload": {
+    "scope": "markdown",
+    "prefix": "nc-upload",
+    "body": [
+      "## Upload: ${1:Title}",
+      "",
+      "$0"
+    ],
+    "description": "Learners upload a file"
+  },
+  "Course: Link submission": {
+    "scope": "markdown",
+    "prefix": "nc-link-submission",
+    "body": [
+      "## Link submission: ${1:Title}",
+      "",
+      "$0"
+    ],
+    "description": "Learners submit a link"
+  },
+  "Course: Checkbox": {
+    "scope": "markdown",
+    "prefix": "nc-checkbox",
+    "body": [
+      "## Checkbox: ${1:Title}",
+      "",
+      "$0"
+    ],
+    "description": "Learners tick a statement (\"I certify that…\")"
+  },
+  "Course: Group": {
+    "scope": "markdown",
+    "prefix": "nc-group",
+    "body": [
+      "## Group: ${1:Title}",
+      "### Text: ${2:Title}",
+      "",
+      "$0"
+    ],
+    "description": "Items shown together; its items sit under it one level down"
+  },
+  "Course: Book": {
+    "scope": "markdown",
+    "prefix": "nc-book",
+    "body": [
+      "## Book: ${1:Book} › ${2:Session} › ${3:Heading}"
+    ],
+    "description": "A book section: Book › Session › Heading (its wording stays locked)"
+  }
+}
