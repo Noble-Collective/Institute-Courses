@@ -134,8 +134,9 @@ Acts 20:17–38
   then `### Bible: …`.
 - **A group** is `## Group: Title`; its items sit under it as `###`. A heading above an item inside a group is `###`
   with the item as `####`.
-- **A book section** is one line of intent: `## Book: The Call of Christ › Session 1: The Gospel › The Call`. The
-  Institute brings in the book's own pieces under it. The book's words then show as `**From the book (read-only)**`:
+- **A book section** is one line of intent: `## Book: The Call of Christ › Session 1: The Gospel › The Call`, written
+  alone with nothing under it (book › session › heading, as the builder's book picker names them). The Institute
+  brings in the book's own pieces under it. The book's words then show as `**From the book (read-only)**`:
   edits there are ignored. The book itself is changed in Noble-Imprint-Resources.
 - **Settings** are one italic line right under the heading: `*name: value · name: value*`, only for values that
   aren't the default (§6). Most items have none.
