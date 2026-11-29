@@ -1,8 +1,8 @@
 # Course sync (the Institute's course repo plan, R3): every pull request and every push to main is checked; a push to
 # main is then sent to the Institute, which imports the changed courses itself.
 #
-# - check: `node tools/check.mjs` on the courses this change touches (all of them when the checker or the format
-#   changed). Problems fail the check; warnings only print. Required on main.
+# - check: `node tools/check.mjs` on the courses this change touches, Markdown or assets/ (all of them when the checker
+#   or the format changed). Problems fail the check; warnings only print. Required on main.
 # - sync (main only): asks GitHub for an OIDC token (audience = the Institute; no stored secret) and calls
 #   POST /api/service/course-sync with the commit id. The Institute reads main's files itself through its GitHub App,
 #   then prints one line per course: imported / created / skipped / conflict / held / refused, and why. It runs even
@@ -54,11 +54,17 @@ jobs:
             node tools/check.mjs courses
             exit 0
           fi
+          # A changed file (Markdown, or an asset under a course's assets/) checks its course; a deleted one checks the
+          # nearest folder still there (so a link to a removed asset is caught).
           files=()
           while IFS= read -r f; do
             case "$f" in
               courses/_archived/*) ;;
-              courses/*.md) [ -f "$f" ] && files+=("$f") ;;
+              courses/*)
+                if [ -f "$f" ]; then files+=("$f"); else
+                  d=$(dirname "$f"); while [ "$d" != "courses" ] && [ ! -d "$d" ]; do d=$(dirname "$d"); done
+                  [ "$d" != "courses" ] && files+=("$d")
+                fi ;;
             esac
           done <<< "$changed"
           if [ ${#files[@]} -eq 0 ]; then
