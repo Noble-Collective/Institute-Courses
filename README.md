@@ -58,3 +58,9 @@ This repository is public. Everything in a course file can be read by anyone, **
 them as a leader's guide (teaching tips only, never names or pastoral details).
 
 Book wording marked `**From the book (read-only)**` is changed in the books, not here.
+
+## License
+
+The courses in this repository are © 2026 Noble Collective and licensed under the
+[Creative Commons Attribution-ShareAlike 4.0 International license (CC BY-SA 4.0)](LICENSE). The tools in `tools/` may be
+reused under the same terms.
